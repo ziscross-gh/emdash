@@ -1,5 +1,47 @@
 # @emdash-cms/admin
 
+## 1.8.0
+
+### Minor Changes
+
+- [#5266](https://github.com/emdash-cms/emdash/pull/5266) [`a194568`](https://github.com/emdash-cms/emdash/commit/a194568ae13aeea8da8fda8e6872faef7d7208bc) Thanks [@ascorbic](https://github.com/ascorbic)! - Adds a notice to the **404 Errors** tab on the **Redirects** page when the site sets `notFoundLog: false`, so an empty or unchanging list isn't mistaken for a site with no missed paths.
+
+### Patch Changes
+
+- [#5399](https://github.com/emdash-cms/emdash/pull/5399) [`b23c4a7`](https://github.com/emdash-cms/emdash/commit/b23c4a7b4bbb38b07a7d17f84765ab5983709ead) Thanks [@swissky](https://github.com/swissky)! - Adds `@emdash-cms/internal-utils`, a new internal dependency of `emdash` and `@emdash-cms/admin` that holds the slug, HTML block, table, video block, editorial anchor and co-editing helpers both packages share. It installs automatically, and existing imports from `@emdash-cms/admin/slugify`, `@emdash-cms/admin/html-block`, `@emdash-cms/admin/portable-text-table` and `@emdash-cms/admin/internal/*` keep working. `@emdash-cms/internal-utils` is not a public API: do not import it directly, because its exports may change without notice.
+
+- [#5337](https://github.com/emdash-cms/emdash/pull/5337) [`73b6380`](https://github.com/emdash-cms/emdash/commit/73b63806ee69e1411e011f1ebce4e6c513b3ca52) Thanks [@emdash-autofix](https://github.com/apps/emdash-autofix)! - Fixes plugin admin page notifications covering the header and showing content through their background in dark mode. Notifications now use the shared accessible toast region with a solid surface and a dismiss button, and remain visible until dismissed, another interaction starts, or the page is left instead of disappearing after four seconds.
+
+- [#5384](https://github.com/emdash-cms/emdash/pull/5384) [`6f58810`](https://github.com/emdash-cms/emdash/commit/6f58810a4f917cab19c2a3576ee5861554fc671a) Thanks [@swissky](https://github.com/swissky)! - Enables Finnish (Suomi) in the admin UI language picker on the sign-in page and in Settings. Browsers that prefer Finnish now select the Finnish admin automatically, and sites configured with Finnish send system emails (invite, sign-in, recovery, and domain-move notices) in Finnish. To exclude Finnish from the admin, set `admin.locales` without `"fi"` (for example, `admin: { locales: ["en"] }`).
+
+- [#5365](https://github.com/emdash-cms/emdash/pull/5365) [`3e8bfb4`](https://github.com/emdash-cms/emdash/commit/3e8bfb4063d581345062571e02839eea11d20710) Thanks [@SantiagoSM2000](https://github.com/SantiagoSM2000)! - Adds Latin American Spanish (`es-419`) translations for browsing and selecting files, editing images, tracking file usage, uploading files, and managing folders in the admin media library.
+
+- [#5370](https://github.com/emdash-cms/emdash/pull/5370) [`ee10b61`](https://github.com/emdash-cms/emdash/commit/ee10b6109883a92629111574f888d2e6dc27df7a) Thanks [@ascorbic](https://github.com/ascorbic)! - Fixes requests from `EmDashClient` and the visual editor for items whose identifiers contain `$ & + , : ; = @`, such as a term slug `c++`. These requests now reach their route unchanged. In the admin, `EmDashClient`, the visual editor and server-side requests, each identifier now fills exactly one path segment and cannot change which route a request addresses. URLs sent to the plugin marketplace and the Cloudflare APIs keep the encoding they already had, and configured delivery domains are used as written.
+  
+  Some values cannot fill one path segment: an empty value, `.` or `..`, or a value that contains a backslash or a control character. These values are now refused before any request is sent:
+  
+  - A client call made with such a value throws a `TypeError`.
+  - The marketplace icon and thumbnail routes respond with 404.
+  - Where the value comes from stored data, no URL is built. Media items returned to plugins have an empty `url`, and the admin shows no media preview, backup or export download, marketplace thumbnail or licence link.
+  
+  To restore these URLs, upload the affected media files again under plain filenames.
+  
+  `@emdash-cms/admin` adds these exports for building API paths:
+  
+  - `apiPath`
+  - `pathSegments`
+  - `withQuery`
+  - the `ApiPath` type
+  
+  The `apiFetch` it exports, and the `optionsEndpoint` and `verifyEndpoint` props of `PasskeyLogin` and `PasskeyRegistration`, accept an `ApiPath` as well as a string.
+  
+  A route still receives an encoded `/`, `?` or `#` in an identifier as `%2F`, `%3F` or `%23`. Items whose identifiers contain those characters, such as scoped plugin IDs like `@scope/name`, are still not found.
+
+- [#5350](https://github.com/emdash-cms/emdash/pull/5350) [`b150130`](https://github.com/emdash-cms/emdash/commit/b15013031bd781c8c80302fc144d45c969f3bcfd) Thanks [@emdash-autofix](https://github.com/apps/emdash-autofix)! - Fixes plugin settings select options with an empty value appearing in placeholder text color and being cleared on save instead of preserved as the selected option.
+- Updated dependencies [[`b23c4a7`](https://github.com/emdash-cms/emdash/commit/b23c4a7b4bbb38b07a7d17f84765ab5983709ead)]:
+  - @emdash-cms/internal-utils@0.1.0
+  - @emdash-cms/blocks@1.8.0
+
 ## 1.7.1
 
 ### Patch Changes
